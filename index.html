@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirisha M - Data Science & AI Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1E3A8A;
+            --secondary-color: #475569;
+            --accent-color: #0F766E;
+            --light-gray: #F8FAFC;
+            --border-gray: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-gray);
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--white);
+            padding: 140px 0 100px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero .summary {
+            max-width: 700px;
+            margin: 2rem auto 2.5rem;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-gray);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-item strong {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        section:nth-child(odd) {
+            background-color: var(--light-gray);
+        }
+
+        section h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about {
+            margin-top: 60px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-item {
+            padding: 1rem;
+            background-color: var(--white);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        .highlight-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .skill-card h4 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-item {
+            padding: 0.75rem;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            border-left: 2px solid var(--accent-color);
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .experience-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.1);
+        }
+
+        .experience-card h3 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .experience-card .role {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .experience-card ul {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .experience-card li {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 30px rgba(30, 58, 138, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .project-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tech {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .project-features {
+            margin-top: auto;
+        }
+
+        .project-features h4 {
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-features ul {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .project-features li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        /* Education Section */
+        .education-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .education-card h3 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .education-card .institution {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .duration {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .coursework {
+            margin-top: 1.5rem;
+        }
+
+        .coursework h4 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .coursework-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .coursework-item {
+            padding: 0.5rem 1rem;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Certifications Section */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-badge {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--white);
+            padding: 1.5rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .cert-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.2);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin-top: 60px !important;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .method {
+            padding: 1.5rem;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .method h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .method p {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .method a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .method a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .footer-social {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav .container {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 0 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.25rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-list {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            section h2 {
+                font-size: 1.75rem;
+                margin-bottom: 2rem;
+            }
+
+            .certifications-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .cert-badge {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 100px 0 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .hero .summary {
+                font-size: 0.95rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-list {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .certifications-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#home" class="logo">Thirisha M</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>THIRISHA M</h1>
+            <p class="subtitle">Data Scientist | Machine Learning Engineer | Generative AI Developer</p>
+            <p class="summary">
+                Motivated and detail-oriented Data Science professional with hands-on experience in Python Programming, Machine Learning, Deep Learning, and Generative AI. Experienced in building end-to-end machine learning pipelines, NLP solutions, sentiment analysis systems, healthcare analytics, and predictive models.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Download Resume</a>
+                <a href="#projects" class="btn btn-secondary">View Projects</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>📍 Location</strong>
+                    <span>Chennai, Tamil Nadu, India</span>
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email</strong>
+                    <a href="mailto:thirisha@email.com">thirisham6724@email.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>📱 Phone</strong>
+                    <a href="tel:+919876543210">+91 6380323556</a>
+                </div>
+                <div class="contact-item">
+                    <strong>💼 LinkedIn</strong>
+                    <a href="https://linkedin.com/in/thirisha" target="_blank">linkedin.com/in/thirisha</a>
+                </div>
+                <div class="contact-item">
+                    <strong>💻 GitHub</strong>
+                    <a href="https://github.com/thirisha" target="_blank">github.com/thirisha</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Passionate AI & Data Science Professional</h3>
+                    <p>
+                        I'm an Artificial Intelligence and Data Science student with a deep passion for solving real-world problems using cutting-edge machine learning and generative AI technologies. My journey in data science has equipped me with comprehensive knowledge in building scalable solutions from concept to deployment.
+                    </p>
+                    <p>
+                        With a strong foundation in Python programming, advanced analytics, and deep learning frameworks, I specialize in developing intelligent systems that can transform complex data into actionable insights. I'm particularly interested in natural language processing, large language models, and healthcare analytics applications.
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <strong>Artificial Intelligence</strong>
+                            <span>Building intelligent systems</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Data Science</strong>
+                            <span>End-to-end analytics</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Machine Learning</strong>
+                            <span>Predictive modeling</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Deep Learning</strong>
+                            <span>Neural networks</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>Generative AI</strong>
+                            <span>LLMs & RAG systems</span>
+                        </div>
+                        <div class="highlight-item">
+                            <strong>NLP</strong>
+                            <span>Text processing & analysis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <span>📊 Professional Profile Image</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>🐍 Programming</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">Python</div>
+                        <div class="skill-item">SQL</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📊 Data Science</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">Pandas</div>
+                        <div class="skill-item">NumPy</div>
+                        <div class="skill-item">SciPy</div>
+                        <div class="skill-item">Scikit-Learn</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🤖 Machine Learning</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">Linear Regression</div>
+                        <div class="skill-item">Logistic Regression</div>
+                        <div class="skill-item">Decision Tree</div>
+                        <div class="skill-item">Random Forest</div>
+                        <div class="skill-item">SVM</div>
+                        <div class="skill-item">KNN</div>
+                        <div class="skill-item">Naive Bayes</div>
+                        <div class="skill-item">XGBoost</div>
+                        <div class="skill-item">Gradient Boosting</div>
+                        <div class="skill-item">K-Means</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🧠 Deep Learning</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">ANN</div>
+                        <div class="skill-item">CNN</div>
+                        <div class="skill-item">RNN</div>
+                        <div class="skill-item">LSTM</div>
+                        <div class="skill-item">TensorFlow</div>
+                        <div class="skill-item">Keras</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>✨ Generative AI</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">LLMs</div>
+                        <div class="skill-item">Prompt Engineering</div>
+                        <div class="skill-item">RAG</div>
+                        <div class="skill-item">LangChain</div>
+                        <div class="skill-item">Hugging Face</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📝 NLP</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">Tokenization</div>
+                        <div class="skill-item">TF-IDF</div>
+                        <div class="skill-item">Word Embeddings</div>
+                        <div class="skill-item">Sentiment Analysis</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>📈 Visualization</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">Matplotlib</div>
+                        <div class="skill-item">Seaborn</div>
+                        <div class="skill-item">Plotly</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h4>🛠️ Tools & Platforms</h4>
+                    <div class="skill-list">
+                        <div class="skill-item">Jupyter Notebook</div>
+                        <div class="skill-item">VS Code</div>
+                        <div class="skill-item">Git</div>
+                        <div class="skill-item">GitHub</div>
+                        <div class="skill-item">Google Colab</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="experience-timeline">
+                <div class="experience-card">
+                    <h3>Deep Learning Internship</h3>
+                    <div class="role">Project: Sentiment Analysis on Social Media Text Using LSTM</div>
+                    <ul>
+                        <li>Built comprehensive NLP sentiment classification model with 91%+ accuracy</li>
+                        <li>Implemented advanced text preprocessing pipeline including tokenization, lemmatization, and vectorization</li>
+                        <li>Developed LSTM neural network architecture using TensorFlow and Keras frameworks</li>
+                        <li>Trained and optimized model with hyperparameter tuning for improved performance</li>
+                        <li>Deployed model and created visualization dashboard for results</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Machine Learning Internship</h3>
+                    <div class="role">Project: Car Mileage Prediction</div>
+                    <ul>
+                        <li>Built end-to-end regression pipeline for predictive modeling</li>
+                        <li>Applied feature scaling and normalization techniques for improved model performance</li>
+                        <li>Implemented cross-validation strategy to ensure robust model evaluation</li>
+                        <li>Evaluated model performance using RMSE and R² metrics</li>
+                        <li>Achieved significant improvement in prediction accuracy through model optimization</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <h3>Python Programming Internship</h3>
+                    <div class="role">Core Python Development & Applications</div>
+                    <ul>
+                        <li>Mastered core Python programming fundamentals and best practices</li>
+                        <li>Developed proficiency in Object-Oriented Programming (OOP) concepts</li>
+                        <li>Implemented data handling and manipulation using data structures</li>
+                        <li>Built multiple mini-projects to reinforce learning and practical application</li>
+                        <li>Contributed to code optimization and documentation practices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Crime Investigation System</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech"><strong>Tech Stack:</strong> Python, Pandas, NumPy, Matplotlib, Seaborn</div>
+                        <div class="project-features">
+                            <h4>Key Features:</h4>
+                            <ul>
+                                <li>Advanced crime pattern analysis</li>
+                                <li>Comprehensive data preprocessing</li>
+                                <li>Interactive visualization dashboards</li>
+                                <li>Automated reporting system</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Sentiment Analysis Using LSTM</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech"><strong>Tech Stack:</strong> TensorFlow, Keras, NLP, Deep Learning</div>
+                        <div class="project-features">
+                            <h4>Key Features:</h4>
+                            <ul>
+                                <li>Multi-class sentiment classification</li>
+                                <li>Advanced text preprocessing</li>
+                                <li>Word embedding implementation</li>
+                                <li>91%+ model accuracy achieved</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Loan Approval Prediction</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech"><strong>Tech Stack:</strong> Python, Scikit-Learn, XGBoost</div>
+                        <div class="project-features">
+                            <h4>Key Features:</h4>
+                            <ul>
+                                <li>Binary classification model</li>
+                                <li>Feature engineering & selection</li>
+                                <li>Hyperparameter tuning</li>
+                                <li>Cross-validation evaluation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Airline Ticket Price Prediction</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech"><strong>Tech Stack:</strong> ML, Regression, Gradient Boosting</div>
+                        <div class="project-features">
+                            <h4>Key Features:</h4>
+                            <ul>
+                                <li>Time-series price prediction</li>
+                                <li>Comprehensive feature engineering</li>
+                                <li>Exploratory data analysis</li>
+                                <li>Model benchmarking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Diabetes Healthcare Prediction</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tech"><strong>Tech Stack:</strong> Healthcare Analytics, Python, ML</div>
+                        <div class="project-features">
+                            <h4>Key Features:</h4>
+                            <ul>
+                                <li>Diabetes risk prediction model</li>
+                                <li>SMOTE imbalanced data handling</li>
+                                <li>ROC-AUC performance evaluation</li>
+                                <li>Healthcare insights generation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-card">
+                <h3>B.Tech Artificial Intelligence and Data Science</h3>
+                <div class="institution">Salem College of Engineering and Technology</div>
+                <div class="duration">2022 – 2026</div>
+                <div class="coursework">
+                    <h4>Relevant Coursework:</h4>
+                    <div class="coursework-list">
+                        <div class="coursework-item">Artificial Intelligence</div>
+                        <div class="coursework-item">Machine Learning</div>
+                        <div class="coursework-item">Deep Learning</div>
+                        <div class="coursework-item">Data Structures</div>
+                        <div class="coursework-item">Database Management Systems</div>
+                        <div class="coursework-item">Computer Networks</div>
+                        <div class="coursework-item">Advanced Algorithms</div>
+                        <div class="coursework-item">Web Development</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications">
+        <div class="container">
+            <h2>Certifications & Core Competencies</h2>
+            <div class="certifications-grid">
+                <div class="cert-badge">Machine Learning</div>
+                <div class="cert-badge">Deep Learning</div>
+                <div class="cert-badge">Generative AI</div>
+                <div class="cert-badge">NLP</div>
+                <div class="cert-badge">Healthcare Analytics</div>
+                <div class="cert-badge">Feature Engineering</div>
+                <div class="cert-badge">Model Evaluation</div>
+                <div class="cert-badge">Hyperparameter Tuning</div>
+                <div class="cert-badge">Data Visualization</div>
+                <div class="cert-badge">Python Programming</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Send Me a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Message Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-methods">
+                    <div class="method">
+                        <h4>📧 Email</h4>
+                        <p>For professional inquiries and collaborations:</p>
+                        <a href="mailto:thirisham6724@email.com">thirisham6724@email.com</a>
+                    </div>
+
+                    <div class="method">
+                        <h4>📱 Phone</h4>
+                        <p>Available for calls and discussions:</p>
+                        <a href="tel:+919876543210">+91 63803 23556</a>
+                    </div>
+
+                    <div class="method">
+                        <h4>🔗 Connect With Me</h4>
+                        <p>Follow my work on social platforms:</p>
+                        <div class="social-links">
+                            <a href="https://linkedin.com/in/thirisha" class="social-link" target="_blank">in</a>
+                            <a href="https://github.com/thirisha" class="social-link" target="_blank">gh</a>
+                            <a href="mailto:thirisha@email.com" class="social-link" target="_blank">✉</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Thirisha M. All Rights Reserved.</p>
+            <div class="footer-socials">
+                <a href="https://linkedin.com/in/thirisha" class="footer-social" target="_blank" title="LinkedIn">in</a>
+                <a href="https://github.com/thirisha" class="footer-social" target="_blank" title="GitHub">gh</a>
+                <a href="mailto:thirisha@email.com" class="footer-social" target="_blank" title="Email">✉</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior for mobile
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
